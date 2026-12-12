@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkedin-edu-studio"
+version = "0.1.0"
+description = "Multi-agent LinkedIn Educational Content Studio powered by Groq (openai/gpt-oss-120b) and LangGraph"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.57.0",
+    "langgraph>=1.0.10",
+    "langchain>=1.3,<2.0",
+    "langchain-core>=1.2.17",
+    "langchain-groq>=1.0,<2.0",
+    "pydantic>=2.12,<3.0",
+    "python-dotenv>=1.2.2",
+    "typing_extensions>=4.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+link-mode = "copy"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
